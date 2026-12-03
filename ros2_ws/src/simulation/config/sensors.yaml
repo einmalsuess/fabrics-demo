@@ -1,0 +1,62 @@
+/**:
+  ros__parameters:
+    sensor_seed: 20260907
+    rgb_sigma: 2.0
+    depth_sigma_m: 0.005
+    depth_dropout_probability: 0.01
+    joint_position_sigma_rad: 0.0001
+    joint_velocity_sigma_rad_s: 0.001
+    wrench_force_sigma_n: 0.15
+    wrench_torque_sigma_nm: 0.01
+    latency_min_s: 0.0
+    latency_max_s: 0.0
+    mujoco_plugins:
+      mujoco_camera_plugin:
+        type: mujoco_ros2_control_plugins/CameraPlugin
+        camera_publish_rate: 30.0
+        overview:
+          policy: disabled
+        sensor_camera:
+          policy: polled
+          frame_name: camera_optical_frame
+          info_topic: /sim/sensors/camera/color/image_raw_info
+          image_topic: /sim/sensors/camera/color/image_raw
+          depth_topic: /sim/sensors/camera/depth/image_rect_raw
+          trigger_service_name: /diagnostics/camera/trigger
+        sensor_camera_secondary:
+          policy: polled
+          frame_name: camera_secondary_optical_frame
+          info_topic: /sim/sensors/camera_secondary/color/image_raw_info
+          image_topic: /sim/sensors/camera_secondary/color/image_raw
+          depth_topic: /sim/sensors/camera_secondary/depth/image_rect_raw
+          trigger_service_name: /diagnostics/camera_secondary/trigger
+      grasp_contact_driver:
+        type: simulation/ContactPlugin
+        publish_rate: 500.0
+      dynamic_scene:
+        type: simulation/DynamicScenePlugin
+        seed: 20260907
+        object_center:
+        - 0.5
+        - 0.0
+        - 0.02
+        object_amplitude: 0.25
+        object_speed: 0.0
+        object_initial_y: -0.2
+        obstacle_origin:
+        - 0.58
+        - 0.25
+        - 0.18
+        obstacle_axis:
+        - 0.0
+        - -1.0
+        - 0.0
+        obstacle_trajectory: linear_continuous
+        obstacle_amplitude: 0.75
+        obstacle_speed: 0.06
+        object_drive_kp: 50.0
+        object_drive_kd: 8.0
+        object_max_force: 3.0
+      ground_truth_evaluator:
+        type: simulation/GroundTruthPlugin
+        publish_rate: 100.0

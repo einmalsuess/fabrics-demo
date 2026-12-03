@@ -1,0 +1,8 @@
+arm_joints:
+  panda_joint1: {command: [position], state: [position, velocity]}
+  panda_joint2: {command: [position], state: [position, velocity]}
+  panda_joint3: {command: [position], state: [position, velocity]}
+  panda_joint4: {command: [position], state: [position, velocity]}
+  panda_joint5: {command: [position], state: [position, velocity]}
+  panda_joint6: {command: [position], state: [position, velocity]}
+  panda_joint7: {command: [position], state: [position, velocity]}

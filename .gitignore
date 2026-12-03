@@ -1,0 +1,13 @@
+# Local dependencies and simulation output
+/.local/
+/runs/
+
+# ROS 2 build and install output
+/ros2_ws/build/
+/ros2_ws/install/
+/ros2_ws/log/
+/symlink_install_manifest.txt
+
+# Python bytecode
+__pycache__/
+*.pyc

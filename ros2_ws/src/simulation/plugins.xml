@@ -1,0 +1,17 @@
+<library path="simulation_plugins">
+  <class name="simulation/ContactPlugin"
+         type="simulation::ContactPlugin"
+         base_class_type="mujoco_ros2_control_plugins::MuJoCoROS2ControlPluginBase">
+    <description>Publishes hardware-neutral bilateral grasp contact.</description>
+  </class>
+  <class name="simulation/GroundTruthPlugin"
+         type="simulation::GroundTruthPlugin"
+         base_class_type="mujoco_ros2_control_plugins::MuJoCoROS2ControlPluginBase">
+    <description>Publishes evaluator-only object and collision truth.</description>
+  </class>
+  <class name="simulation/DynamicScenePlugin"
+         type="simulation::DynamicScenePlugin"
+         base_class_type="mujoco_ros2_control_plugins::MuJoCoROS2ControlPluginBase">
+    <description>Drives the moving workpiece and crossing obstacle for simulation only.</description>
+  </class>
+</library>

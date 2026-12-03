@@ -1,0 +1,21 @@
+rgbd_detector:
+  ros__parameters:
+    use_sim_time: true
+    world_frame: world
+    stale_seconds: 0.15
+    max_missed: 5
+    process_sigma: 0.2
+    depth_sigma_m: 0.005
+    pixel_sigma: 0.5
+    minimum_pixels: 20
+    # Reject impossible single-frame velocity spikes from occlusion/TF handoff.
+    # This is well above the validated object and attached-payload speeds.
+    maximum_tracked_speed_m_s: 0.5
+
+dynamic_fabrics_planner:
+  ros__parameters:
+    use_sim_time: true
+    planner_rate_hz: 200.0
+    # The planner consumes the model-compensated external wrench, never the raw
+    # site/load-cell signal. Real hardware must recalibrate this threshold.
+    wrench_abort_newtons: 35.0

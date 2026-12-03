@@ -1,0 +1,31 @@
+include_guard(GLOBAL)
+
+find_package(casadi 3.8.0 CONFIG QUIET)
+if(casadi_FOUND)
+  set(DYNAMIC_FABRICS_CASADI_TARGET casadi::casadi)
+  return()
+endif()
+
+include(FetchContent)
+set(WITH_PYTHON OFF CACHE BOOL "" FORCE)
+set(WITH_MATLAB OFF CACHE BOOL "" FORCE)
+set(WITH_OCTAVE OFF CACHE BOOL "" FORCE)
+set(WITH_JSON OFF CACHE BOOL "" FORCE)
+set(WITH_SUNDIALS OFF CACHE BOOL "" FORCE)
+set(WITH_CSPARSE OFF CACHE BOOL "" FORCE)
+set(WITH_TINYXML OFF CACHE BOOL "" FORCE)
+set(WITH_FMI2 OFF CACHE BOOL "" FORCE)
+set(WITH_FMI3 OFF CACHE BOOL "" FORCE)
+set(WITH_QPOASES OFF CACHE BOOL "" FORCE)
+set(WITH_EXAMPLES OFF CACHE BOOL "" FORCE)
+set(WITH_DOC OFF CACHE BOOL "" FORCE)
+set(WITH_TESTS OFF CACHE BOOL "" FORCE)
+
+FetchContent_Declare(
+  casadi
+  URL https://github.com/casadi/casadi/archive/refs/tags/3.8.0.tar.gz
+  URL_HASH SHA256=c1daf1d4400f094ee775a792b1820deb8c8ca92b2db7d66c0d1005f86cce92dd
+  DOWNLOAD_EXTRACT_TIMESTAMP TRUE
+)
+FetchContent_MakeAvailable(casadi)
+set(DYNAMIC_FABRICS_CASADI_TARGET casadi)

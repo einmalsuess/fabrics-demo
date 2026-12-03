@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "config_sha256": "18926039e5be91fd98fa01d33f9f6e775680a051e391caea7db4ecedd58731e4",
+  "state_machine_cases": [
+    {
+      "end_effector_position": [
+        0.4,
+        0.0,
+        0.3
+      ],
+      "grasp_constraint_active": false,
+      "gripper_width": 0.08,
+      "initial_phase": "WAIT_REACHABLE",
+      "name": "approach",
+      "object_position": [
+        0.45,
+        -0.1,
+        0.02
+      ],
+      "object_supported": false,
+      "result": {
+        "gripper_target": 0.08,
+        "payload_attached": false,
+        "phase": "TRACK_PREGRASP",
+        "use_dynamic_object_goal": true,
+        "use_place_goal": false
+      },
+      "updates": 4
+    },
+    {
+      "end_effector_position": [
+        0.45,
+        -0.1,
+        0.04
+      ],
+      "grasp_constraint_active": true,
+      "gripper_width": 0.02,
+      "initial_phase": "VERIFY_GRASP",
+      "name": "grasp",
+      "object_position": [
+        0.45,
+        -0.1,
+        0.02
+      ],
+      "object_supported": false,
+      "result": {
+        "gripper_target": 0.0,
+        "payload_attached": true,
+        "phase": "LIFT",
+        "use_dynamic_object_goal": true,
+        "use_place_goal": false
+      },
+      "updates": 4
+    },
+    {
+      "end_effector_position": [
+        0.46,
+        0.24,
+        0.16
+      ],
+      "grasp_constraint_active": true,
+      "gripper_width": 0.02,
+      "initial_phase": "TRANSFER",
+      "name": "transport",
+      "object_position": [
+        0.46,
+        0.24,
+        0.1
+      ],
+      "object_supported": false,
+      "result": {
+        "gripper_target": 0.0,
+        "payload_attached": true,
+        "phase": "LOWER",
+        "use_dynamic_object_goal": false,
+        "use_place_goal": true
+      },
+      "updates": 4
+    },
+    {
+      "end_effector_position": [
+        0.45,
+        0.25,
+        0.12000000000000001
+      ],
+      "grasp_constraint_active": true,
+      "gripper_width": 0.02,
+      "initial_phase": "LOWER",
+      "name": "place",
+      "object_position": [
+        0.45,
+        0.25,
+        0.02
+      ],
+      "object_supported": true,
+      "result": {
+        "gripper_target": 0.08,
+        "payload_attached": false,
+        "phase": "RELEASE",
+        "use_dynamic_object_goal": false,
+        "use_place_goal": true
+      },
+      "updates": 40
+    },
+    {
+      "end_effector_position": [
+        0.45,
+        0.25,
+        0.1
+      ],
+      "grasp_constraint_active": false,
+      "gripper_width": 0.08,
+      "initial_phase": "RETREAT",
+      "name": "retreat",
+      "object_position": [
+        0.45,
+        0.25,
+        0.02
+      ],
+      "object_supported": true,
+      "result": {
+        "gripper_target": 0.08,
+        "payload_attached": false,
+        "phase": "SUCCESS",
+        "use_dynamic_object_goal": false,
+        "use_place_goal": false
+      },
+      "updates": 4
+    }
+  ]
+}

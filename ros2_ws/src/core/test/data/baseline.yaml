@@ -1,0 +1,108 @@
+scenario:
+  name: avoidance_demo
+  obstacle_input_enabled: true
+  capture_baseline: true
+  visualization:
+    show_baseline_path: true
+    show_actual_path: true
+    show_safety_envelope: true
+    show_closest_distance: true
+    path_sample_period: 0.05
+    maximum_path_points: 400
+simulation:
+  dt: 0.002
+  planner_dt: 0.005
+  render_fps: 60
+  episode_duration: 120.0
+robot:
+  initial_q: [0.0, -0.785398, 0.0, -2.356194, 0.0, 1.570796, 0.785398]
+  joint_soft_limits:
+    - [-2.7973, 2.7973]
+    - [-1.6628, 1.6628]
+    - [-2.7973, 2.7973]
+    - [-3.0018, -0.1698]
+    - [-2.7973, 2.7973]
+    - [0.1175, 3.6525]
+    - [-2.7973, 2.7973]
+  velocity_limits: [1.8, 1.8, 1.8, 1.8, 2.0, 2.0, 2.0]
+  acceleration_limits: [8.0, 8.0, 8.0, 8.0, 10.0, 10.0, 10.0]
+object:
+  size: [0.05, 0.04, 0.04]
+  mass: 0.12
+  initial_position: [0.5, -0.2, 0.02]
+  speed_range: [0.03, 0.08]
+  drive_kp: 50.0
+  drive_kd: 8.0
+  max_drive_force: 3.0
+  max_orientation_torque: 0.05
+dynamic_obstacles:
+  max_count: 6
+  radius: 0.07
+  speed_range: [0.12, 0.12]
+  phase_range: [0.00, 0.00]
+  origin_jitter: [0.0, 0.0, 0.0]
+  trajectory:
+    type: harmonic
+    origin: [0.48, 0.30, 0.18]
+    axis: [0.0, -1.0, 0.0]
+    amplitude: 2.00
+pick:
+  pregrasp_height: 0.12
+  grasp_height: 0.02
+  reach_radius: 0.82
+  intercept_horizon: 0.8
+  position_tolerance: 0.04
+  grasp_position_tolerance: 0.015
+  velocity_tolerance: 0.03
+  descent_rate: 0.20
+place:
+  position: [0.45, 0.25, 0.02]
+  approach_height: 0.08
+  position_tolerance: 0.02
+  release_position_tolerance: 0.006
+  maximum_settling_speed: 0.06
+  settling_duration: 0.20
+fabrics:
+  collision_links: [panda_link3, panda_link4, panda_link5, panda_link6, panda_link7, panda_link9]
+  base_link: panda_link0
+  end_effector_link: panda_grasp
+  link_radius: 0.09
+  normal_hand_radius: 0.08
+  payload_hand_radius: 0.12
+  dynamic_obstacle_buffer: 0.025
+  table_hand_radius: 0.06
+  velocity_mode: true
+  collision_finsler_gain: 0.5
+  damper_beta_gain: 6.5
+  attractor_potential_gain: 60.0
+  pregrasp_position_weight: 1.0
+grasp:
+  open_width: 0.08
+  closed_width: 0.0
+  close_rate: 0.04
+  open_rate: 0.20
+  contact_dwell_steps: 4
+  release_dwell_steps: 80
+  maximum_relative_speed: 0.04
+  maximum_center_offset: 0.03
+  maximum_tool_tilt_degrees: 20.0
+  weld_enabled: true
+safety:
+  minimum_clearance: 0.03
+  clearance_stop_margin: 0.01
+  table_clearance_stop: 0.004
+  planner_timeout: 0.005
+  global_timeout: 120.0
+  saturation_steps: 100
+fsm:
+  dwell_steps: 4
+  phase_timeout: 40.0
+  grasp_timeout: 2.0
+  max_grasp_retries: 2
+evaluation:
+  episode_count: 1
+  seed_start: 0
+  output_directory: artifacts
+  minimum_success_rate: 1.0
+  maximum_place_error: 0.02
+  maximum_planning_p99_ms: 5.0

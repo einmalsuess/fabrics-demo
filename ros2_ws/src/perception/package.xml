@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>perception</name><version>0.1.0</version>
+  <description>RGB-D detection and tracking.</description>
+  <maintainer email="jsxzsrchuyimeng@hotmail.com">einmalsuess</maintainer><license>BSD-3-Clause</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>cv_bridge</depend><depend>motion</depend><depend>interfaces</depend><depend>eigen</depend><depend>message_filters</depend><depend>opencv</depend><depend>rclcpp</depend><depend>sensor_msgs</depend><depend>tf2_ros</depend>
+  <test_depend>ament_cmake_gtest</test_depend><export><build_type>ament_cmake</build_type></export>
+</package>

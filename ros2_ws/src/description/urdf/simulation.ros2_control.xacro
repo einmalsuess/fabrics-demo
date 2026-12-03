@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<robot name="panda_simulation_control" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:arg name="headless" default="true"/>
+  <xacro:arg name="mujoco_model" default="/workspace/models/scene.xml"/>
+  <xacro:arg name="sim_speed_factor" default="1.0"/>
+  <xacro:include filename="$(find description)/urdf/ros2_control_common.xacro"/>
+  <ros2_control name="PandaSystem" type="system">
+    <hardware>
+      <plugin>mujoco_ros2_control/MujocoSystemInterface</plugin>
+      <param name="mujoco_model">$(arg mujoco_model)</param>
+      <param name="headless">$(arg headless)</param>
+      <param name="sim_speed_factor">$(arg sim_speed_factor)</param>
+      <param name="initial_keyframe">home</param>
+    </hardware>
+    <xacro:panda_arm_interfaces/>
+    <joint name="panda_finger_joint1">
+      <command_interface name="position"/>
+      <state_interface name="position"><param name="initial_value">0.04</param></state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+    <sensor name="wrist_ft_fts">
+      <state_interface name="force.x"/>
+      <state_interface name="force.y"/>
+      <state_interface name="force.z"/>
+      <state_interface name="torque.x"/>
+      <state_interface name="torque.y"/>
+      <state_interface name="torque.z"/>
+      <param name="frame_id">panda_hand</param>
+      <param name="mujoco_type">fts</param>
+      <param name="mujoco_sensor_name">wrist_ft</param>
+    </sensor>
+    <xacro:simple_transmission index="1"/>
+    <xacro:simple_transmission index="2"/>
+    <xacro:simple_transmission index="3"/>
+    <xacro:simple_transmission index="4"/>
+    <xacro:simple_transmission index="5"/>
+    <xacro:simple_transmission index="6"/>
+    <xacro:simple_transmission index="7"/>
+    <transmission name="panda_gripper_transmission">
+      <plugin>transmission_interface/SimpleTransmission</plugin>
+      <joint name="panda_finger_joint1" role="joint1">
+        <mechanical_reduction>1.0</mechanical_reduction>
+        <offset>0.0</offset>
+      </joint>
+      <actuator name="finger_joint1" role="actuator1"/>
+    </transmission>
+  </ros2_control>
+</robot>

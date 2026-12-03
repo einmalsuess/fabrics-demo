@@ -5,19 +5,29 @@ A Franka Panda in MuJoCo picks up a red object, avoids a moving blue ball, and p
 
 ## Build and run
 
-The demo has been verified on Ubuntu 26.04 with ROS 2 Lyrical. The window requires X11 or WSLg. From the repository root, run:
+The demo has been verified on Ubuntu 26.04 with ROS 2 Lyrical. Run the commands below from the repository root.
+
+### Native Ubuntu (X11)
 
 ```bash
 bash scripts/demo.sh
 ```
 
-On the first run, the script configures the ROS 2 package source, installs missing system dependencies, builds CasADi and the ROS 2 workspace, and opens the MuJoCo window. Installing system dependencies requires network access and sudo.
+To launch an existing build, run `bash scripts/demo.sh --run-only`.
 
-To launch an existing build:
+### WSL2 (WSLg)
+
+Set `GALLIUM_DRIVER=d3d12` to enable GPU acceleration for the MuJoCo window and offscreen RGB-D rendering. On a clean WSL2 installation, Mesa can otherwise select `llvmpipe` and render on the CPU, which can cause the demo to time out.
 
 ```bash
-bash scripts/demo.sh --run-only
+GALLIUM_DRIVER=d3d12 bash scripts/demo.sh
 ```
+
+To launch an existing build, run `GALLIUM_DRIVER=d3d12 bash scripts/demo.sh --run-only`.
+
+### Build options
+
+On the first run, the script configures the ROS 2 package source, installs missing system dependencies, builds CasADi and the ROS 2 workspace, and opens the MuJoCo window. Installing system dependencies requires network access and sudo.
 
 To prepare or build the workspace separately:
 
